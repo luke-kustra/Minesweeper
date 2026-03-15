@@ -1,0 +1,277 @@
+/* ── Reset & base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #c0c0c0;
+  --raised: #ffffff #808080 #808080 #ffffff;
+  --sunken: #808080 #ffffff #ffffff #808080;
+  --cell-size: 32px;
+  --font-lcd: "Courier New", Courier, monospace;
+
+  --color-1: #0000ff;
+  --color-2: #008000;
+  --color-3: #ff0000;
+  --color-4: #000080;
+  --color-5: #800000;
+  --color-6: #008080;
+  --color-7: #000000;
+  --color-8: #808080;
+}
+
+body {
+  background: #4a4a6a;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+main {
+  background: var(--bg);
+  border: 3px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+header {
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: #222;
+}
+
+/* ── Controls ───────────────────────────────────────────── */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#controls label {
+  font-size: 0.9rem;
+}
+
+#difficulty,
+#new-game {
+  font-size: 0.85rem;
+  padding: 3px 8px;
+  background: var(--bg);
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  cursor: pointer;
+}
+
+#new-game:active,
+#difficulty:focus {
+  border-color: #808080 #ffffff #ffffff #808080;
+  outline: none;
+}
+
+/* ── Status bar ─────────────────────────────────────────── */
+#status-bar {
+  width: 100%;
+  background: var(--bg);
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#mines-count,
+#timer {
+  font-family: var(--font-lcd);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ff0000;
+  background: #000;
+  padding: 2px 6px;
+  min-width: 3ch;
+  text-align: right;
+  letter-spacing: 0.05em;
+  border: 2px inset #555;
+}
+
+#reset-btn {
+  font-size: 1.4rem;
+  background: var(--bg);
+  border: 3px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+#reset-btn:active {
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+/* ── Board ──────────────────────────────────────────────── */
+#board-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+#board {
+  display: inline-grid;
+  border: 3px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+/* ── Cell ───────────────────────────────────────────────── */
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  background: var(--bg);
+  color: transparent;
+  position: relative;
+}
+
+.cell:focus {
+  outline: 2px dotted #000;
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+/* Unrevealed default — raised */
+.cell[data-state="hidden"] {
+  cursor: pointer;
+}
+
+/* Flagged */
+.cell[data-state="flagged"] {
+  cursor: pointer;
+}
+
+.cell[data-state="flagged"]::after {
+  content: "🚩";
+  font-size: 1rem;
+  color: initial;
+}
+
+/* Question mark (double right-click) */
+.cell[data-state="question"]::after {
+  content: "?";
+  color: #000;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Revealed */
+.cell[data-state="revealed"] {
+  border-color: #808080;
+  border-width: 1px;
+  background: var(--bg);
+  cursor: default;
+  color: var(--color-1); /* overridden per data-count below */
+}
+
+.cell[data-state="revealed"][data-count="0"] { color: transparent; }
+.cell[data-state="revealed"][data-count="1"] { color: var(--color-1); }
+.cell[data-state="revealed"][data-count="2"] { color: var(--color-2); }
+.cell[data-state="revealed"][data-count="3"] { color: var(--color-3); }
+.cell[data-state="revealed"][data-count="4"] { color: var(--color-4); }
+.cell[data-state="revealed"][data-count="5"] { color: var(--color-5); }
+.cell[data-state="revealed"][data-count="6"] { color: var(--color-6); }
+.cell[data-state="revealed"][data-count="7"] { color: var(--color-7); }
+.cell[data-state="revealed"][data-count="8"] { color: var(--color-8); }
+
+/* Mine cell */
+.cell[data-state="mine"] {
+  background: var(--bg);
+  border-color: #808080;
+  border-width: 1px;
+  cursor: default;
+}
+
+.cell[data-state="mine"]::after {
+  content: "💣";
+  font-size: 1rem;
+  color: initial;
+}
+
+/* The mine that was clicked (red background) */
+.cell[data-state="mine-hit"] {
+  background: #ff0000;
+  border-color: #808080;
+  border-width: 1px;
+  cursor: default;
+}
+
+.cell[data-state="mine-hit"]::after {
+  content: "💣";
+  font-size: 1rem;
+  color: initial;
+}
+
+/* Wrong flag (X over flag) shown on game over */
+.cell[data-state="wrong-flag"]::after {
+  content: "❌";
+  font-size: 1rem;
+}
+
+/* ── Message ─────────────────────────────────────────────── */
+#message {
+  min-height: 1.5rem;
+  text-align: center;
+}
+
+#message-text {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #222;
+}
+
+/* ── Instructions ────────────────────────────────────────── */
+#instructions {
+  width: 100%;
+  border-top: 2px solid #808080;
+  padding-top: 0.6rem;
+}
+
+#instructions h2 {
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+#instructions ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  font-size: 0.8rem;
+  color: #444;
+  line-height: 1.6;
+}

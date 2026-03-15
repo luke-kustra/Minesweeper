@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Minesweeper</h1>
+    </header>
+
+    <section id="controls">
+      <label for="difficulty">Difficulty:</label>
+      <select id="difficulty" name="difficulty">
+        <option value="easy">Easy (9×9, 10 mines)</option>
+        <option value="medium" selected>Medium (16×16, 40 mines)</option>
+        <option value="hard">Hard (30×16, 99 mines)</option>
+      </select>
+      <button type="button" id="new-game">New Game</button>
+    </section>
+
+    <section id="status-bar" aria-label="Game status">
+      <div id="mines-count" aria-label="Mines remaining">010</div>
+      <button type="button" id="reset-btn" aria-label="Reset game" title="New game">&#128578;</button>
+      <div id="timer" aria-label="Time elapsed">000</div>
+    </section>
+
+    <section id="board-container">
+      <div id="board" role="grid" aria-label="Minesweeper board"></div>
+    </section>
+
+    <section id="message" aria-live="polite">
+      <p id="message-text"></p>
+    </section>
+
+    <section id="instructions">
+      <h2>How to Play</h2>
+      <ul>
+        <li><strong>Left-click</strong> a cell to reveal it.</li>
+        <li><strong>Right-click</strong> a cell to place or remove a flag.</li>
+        <li>Reveal all non-mine cells to win.</li>
+        <li>Hitting a mine ends the game.</li>
+        <li>Your progress is saved automatically.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
