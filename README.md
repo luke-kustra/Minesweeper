@@ -28,6 +28,6 @@ A classic Minesweeper game implemented as a client-side web application using on
 ## Technical Notes
 
 - Single HTML page (`index.html`) with external `style.css` and `game.js` (ES module).
-- No third-party libraries — only standard browser APIs.
+- No third-party libraries
 - No inline styles or inline event handlers.
 - State persisted via the Web Storage API (`localStorage`).
